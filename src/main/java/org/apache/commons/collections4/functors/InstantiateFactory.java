@@ -52,9 +52,7 @@ public class InstantiateFactory<T> implements Factory<T> {
                                                     final Class<?>[] paramTypes,
                                                     final Object[] args) {
         Objects.requireNonNull(classToInstantiate, "classToInstantiate");
-        if (paramTypes == null && args != null
-            || paramTypes != null && args == null
-            || paramTypes != null && args != null && paramTypes.length != args.length) {
+        if (hasMismatchedParameterTypesAndArguments(paramTypes, args)) {
             throw new IllegalArgumentException("Parameter types must match the arguments");
         }
 
@@ -62,6 +60,13 @@ public class InstantiateFactory<T> implements Factory<T> {
             return new InstantiateFactory<>(classToInstantiate);
         }
         return new InstantiateFactory<>(classToInstantiate, paramTypes, args);
+    }
+
+    /** Checks whether the parameter types and arguments are inconsistent. */
+    private static boolean hasMismatchedParameterTypesAndArguments(final Class<?>[] paramTypes, final Object[] args) {
+        return paramTypes == null && args != null
+                || paramTypes != null && args == null
+                || paramTypes != null && args != null && paramTypes.length != args.length;
     }
 
     /** The class to create */
